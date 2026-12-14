@@ -1,0 +1,32 @@
+import java.io.*;
+import java.util.Scanner;
+
+public class T7Q3 {
+    public static void main(String[] args) {
+        Scanner kb = new Scanner(System.in);
+        System.out.print("Enter a sentence: ");
+        String sentence = kb.nextLine();
+
+        // Convert to 8-bit binary and store in data.txt
+        try (PrintWriter out = new PrintWriter(new FileOutputStream("data.txt"))) {
+            for (int i = 0; i < sentence.length(); i++) {
+                String bin = String.format("%8s", Integer.toBinaryString(sentence.charAt(i))).replace(' ', '0');
+                out.print(bin + " ");
+            }
+        } catch (IOException e) {
+            System.out.println("Error writing file: " + e.getMessage());
+        }
+
+        // Read from data.txt and display the sentence
+        try (Scanner in = new Scanner(new FileInputStream("data.txt"))) {
+            System.out.print("Decoded sentence: ");
+            while (in.hasNext()) {
+                char c = (char) Integer.parseInt(in.next(), 2);
+                System.out.print(c);
+            }
+            System.out.println();
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+    }
+}
